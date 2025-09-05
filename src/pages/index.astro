@@ -1,16 +1,129 @@
 ---
-
+import '../styles/global.css';
+import Header from '../components/Header.tsx';
+import Hero from '../components/Hero.tsx';
+import Services from '../components/Services.tsx';
+import Contact from '../components/Contact.tsx';
+import Footer from '../components/Footer.tsx';
+import WhatsAppButton from '../components/WhatsAppButton.tsx';
 ---
 
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		
+		<!-- SEO Meta Tags -->
+		<title>ZenBytes - Desarrollo de Software a Medida & E-commerce</title>
+		<meta name="description" content="Empresa especializada en desarrollo de software a medida, páginas web y e-commerce. Transformamos ideas en realidades digitales con tecnología de vanguardia." />
+		<meta name="keywords" content="desarrollo software, ecommerce, páginas web, aplicaciones móviles, desarrollo a medida, Chile" />
+		<meta name="author" content="ZenBytes" />
+		
+		<!-- Open Graph Meta Tags -->
+		<meta property="og:title" content="ZenBytes - Desarrollo de Software a Medida & E-commerce" />
+		<meta property="og:description" content="Transformamos ideas en realidades digitales. Desarrollo de software, e-commerce y aplicaciones móviles." />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://zenbytes.com" />
+		<meta property="og:image" content="https://zenbytes.com/og-image.jpg" />
+		
+		<!-- Twitter Card Meta Tags -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="ZenBytes - Desarrollo de Software a Medida & E-commerce" />
+		<meta name="twitter:description" content="Transformamos ideas en realidades digitales. Desarrollo de software, e-commerce y aplicaciones móviles." />
+		<meta name="twitter:image" content="https://zenbytes.com/twitter-image.jpg" />
+		
+		<!-- Additional Meta Tags -->
+		<meta name="robots" content="index, follow" />
+		<meta name="language" content="Spanish" />
+		<meta name="revisit-after" content="7 days" />
+		
+		<!-- Theme Color -->
+		<meta name="theme-color" content="#D4AF37" />
+		
+		<!-- Preconnect to Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<Header client:load />
+		
+		<main>
+			<section id="hero">
+				<Hero client:load />
+			</section>
+			<Services client:load />
+			<Contact client:load />
+		</main>
+		
+		<Footer client:load />
+		<WhatsAppButton client:load />
+		
+		<!-- Structured Data -->
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Organization",
+			"name": "ZenBytes",
+			"description": "Empresa especializada en desarrollo de software a medida, páginas web y e-commerce",
+			"url": "https://zenbytes.com",
+			"logo": "https://zenbytes.com/logo.png",
+			"contactPoint": {
+				"@type": "ContactPoint",
+				"telephone": "+56-9-1234-5678",
+				"contactType": "customer service",
+				"email": "hola@zenbytes.com"
+			},
+			"sameAs": [
+				"https://linkedin.com/company/zenbytes",
+				"https://twitter.com/zenbytes",
+				"https://instagram.com/zenbytes"
+			],
+			"address": {
+				"@type": "PostalAddress",
+				"addressCountry": "Chile"
+			},
+			"founder": {
+				"@type": "Organization",
+				"name": "ZenBytes"
+			},
+			"foundingDate": "2019",
+			"serviceArea": {
+				"@type": "Place",
+				"name": "Chile"
+			},
+			"hasOfferCatalog": {
+				"@type": "OfferCatalog",
+				"name": "Software Development Services",
+				"itemListElement": [
+					{
+						"@type": "Offer",
+						"itemOffered": {
+							"@type": "Service",
+							"name": "Desarrollo de Software a Medida",
+							"description": "Soluciones tecnológicas personalizadas para empresas"
+						}
+					},
+					{
+						"@type": "Offer",
+						"itemOffered": {
+							"@type": "Service",
+							"name": "E-commerce & Tiendas Online",
+							"description": "Plataformas de comercio electrónico potentes y escalables"
+						}
+					},
+					{
+						"@type": "Offer",
+						"itemOffered": {
+							"@type": "Service",
+							"name": "Aplicaciones Móviles",
+							"description": "Apps nativas y multiplataforma para iOS y Android"
+						}
+					}
+				]
+			}
+		}
+		</script>
 	</body>
 </html>
